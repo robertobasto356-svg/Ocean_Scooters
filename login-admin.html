@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Acceso privado | Ocean Scooters</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f6ff;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            margin: 0;
+        }
+
+        .panel {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 28px #0002;
+            width: min(380px, 90vw);
+            text-align: center;
+        }
+
+        h1 {
+            color: #0877ad;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            margin-top: 14px;
+        }
+
+        input {
+            border: 1px solid #b6d9ec;
+        }
+
+        button {
+            border: none;
+            background: #0877ad;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #055982;
+        }
+
+        #mensaje {
+            color: #b42318;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="panel">
+
+        <h1>🌊 Ocean Scooters</h1>
+        <h2>Acceso del administrador</h2>
+
+        <p>Área exclusiva del dueño de la tienda.</p>
+
+        <form id="login">
+            <input
+                id="password"
+                type="password"
+                placeholder="Contraseña"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">
+                Iniciar sesión
+            </button>
+        </form>
+
+        <p id="mensaje" role="alert"></p>
+
+    </main>
+
+    <script>
+        document.querySelector("#login")
+            .addEventListener("submit", async event => {
+                event.preventDefault();
+
+                const mensaje =
+                    document.querySelector("#mensaje");
+
+                mensaje.textContent = "";
+
+                const password =
+                    document.querySelector("#password").value;
+
+                try {
+                    const response = await fetch(
+                        "/api/admin/login",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({ password })
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        mensaje.textContent =
+                            data.error || "Acceso denegado.";
+                        return;
+                    }
+
+                    window.location.assign("/admin");
+
+                } catch {
+                    mensaje.textContent =
+                        "Error de conexión con el servidor.";
+                }
+            });
+    </script>
+
+</body>
+</html>

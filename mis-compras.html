@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mis compras | Ocean Scooters</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef7fc;
+    color: #12344c;
+}
+
+header {
+    background: #061b33;
+    color: white;
+    padding: 22px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #20c6ed;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+header nav a:hover {
+    color: #20c6ed;
+}
+
+main {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    color: #061b33;
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #607c90;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.compra {
+    background: white;
+    border-radius: 17px;
+    margin-bottom: 25px;
+    padding: 25px;
+    box-shadow: 0 7px 25px rgba(0,35,70,.08);
+}
+
+.compra-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.compra h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.fecha {
+    color: #607c90;
+    font-size: 14px;
+}
+
+.pagado {
+    display: inline-block;
+    background: #e4f7eb;
+    color: #137642;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.productos {
+    margin-top: 25px;
+    border-top: 1px solid #e0ebf2;
+}
+
+.producto {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #e0ebf2;
+}
+
+.producto strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.producto small {
+    color: #668096;
+}
+
+.precio {
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 21px;
+    font-weight: bold;
+    padding: 20px 0;
+}
+
+.entrega {
+    background: #e8f6fc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 12px;
+}
+
+.entrega h3 {
+    margin-top: 0;
+    color: #07547b;
+}
+
+.entrega strong {
+    font-size: 24px;
+    color: #07547b;
+}
+
+.entrega p {
+    color: #4d7084;
+    line-height: 1.6;
+}
+
+.estado {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f5f8fa;
+    border-radius: 10px;
+}
+
+.estado p {
+    margin: 8px 0;
+}
+
+.vacio {
+    background: white;
+    padding: 45px 25px;
+    text-align: center;
+    border-radius: 16px;
+}
+
+.vacio .icono {
+    font-size: 50px;
+}
+
+.vacio p {
+    color: #617b8d;
+    line-height: 1.7;
+}
+
+.boton {
+    display: inline-block;
+    background: #087da8;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    padding: 14px 22px;
+    margin-top: 12px;
+}
+
+.error {
+    background: #fff0ef;
+    color: #a92820;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+footer {
+    background: #061b33;
+    color: #d5eaf4;
+    text-align: center;
+    padding: 25px;
+    margin-top: 70px;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    .compra {
+        padding: 18px;
+    }
+
+    header nav a {
+        margin-left: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="/">
+        OCEAN <span>SCOOTERS</span>
+    </a>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/#productos">Productos</a>
+        <a href="/mis-compras.html">Mis compras</a>
+    </nav>
+</header>
+
+<main>
+
+    <h1>🛍️ Mis compras</h1>
+
+    <p class="subtitle">
+        Consulta tus compras pagadas, los productos
+        adquiridos y el tiempo estimado de entrega.
+    </p>
+
+    <div id="listaCompras" aria-live="polite">
+        <p>Cargando tus compras...</p>
+    </div>
+
+</main>
+
+<footer>
+    © Ocean Scooters | Todos los derechos reservados.
+</footer>
+
+<script>
+const lista = document.getElementById("listaCompras");
+
+function dinero(valor) {
+    return new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN"
+    }).format(Number(valor) || 0);
+}
+
+function crearElemento(etiqueta, texto, clase) {
+    const elemento = document.createElement(etiqueta);
+
+    if (texto !== undefined) {
+        elemento.textContent = texto;
+    }
+
+    if (clase) {
+        elemento.className = clase;
+    }
+
+    return elemento;
+}
+
+function mostrarVacio() {
+    lista.innerHTML = "";
+
+    const caja = crearElemento("div", "", "vacio");
+
+    caja.appendChild(
+        crearElemento("div", "🛍️", "icono")
+    );
+
+    caja.appendChild(
+        crearElemento("h2", "Aún no tienes compras pagadas")
+    );
+
+    caja.appendChild(
+        crearElemento(
+            "p",
+            "Cuando Mercado Pago confirme tu pago, " +
+            "el pedido aparecerá aquí. " +
+            "Esta página muestra los pedidos registrados " +
+            "en este navegador."
+        )
+    );
+
+    const enlace = crearElemento(
+        "a",
+        "Ver productos",
+        "boton"
+    );
+
+    enlace.href = "/#productos";
+
+    caja.appendChild(enlace);
+    lista.appendChild(caja);
+}
+
+function mostrarCompra(compra) {
+    const tarjeta = crearElemento(
+        "article",
+        "",
+        "compra"
+    );
+
+    const encabezado = crearElemento(
+        "div",
+        "",
+        "compra-header"
+    );
+
+    const datos = crearElemento("div");
+
+    datos.appendChild(
+        crearElemento(
+            "h2",
+            "Pedido #" + compra.id.slice(0, 8).toUpperCase()
+        )
+    );
+
+    const fecha = compra.fecha
+        ? new Date(compra.fecha).toLocaleDateString(
+            "es-MX",
+            {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }
+        )
+        : "Fecha no disponible";
+
+    datos.appendChild(
+        crearElemento(
+            "p",
+            "Fecha: " + fecha,
+            "fecha"
+        )
+    );
+
+    encabezado.appendChild(datos);
+
+    encabezado.appendChild(
+        crearElemento(
+            "span",
+            "✓ Pago confirmado",
+            "pagado"
+        )
+    );
+
+    tarjeta.appendChild(encabezado);
+
+    const productos = crearElemento(
+        "div",
+        "",
+        "productos"
+    );
+
+    for (const producto of compra.productos || []) {
+        const fila = crearElemento(
+            "div",
+            "",
+            "producto"
+        );
+
+        const informacion = crearElemento("div");
+
+        informacion.appendChild(
+            crearElemento(
+                "strong",
+                producto.nombre
+            )
+        );
+
+        informacion.appendChild(
+            crearElemento(
+                "small",
+                "Cantidad: " + producto.cantidad
+            )
+        );
+
+        fila.appendChild(informacion);
+
+        fila.appendChild(
+            crearElemento(
+                "span",
+                dinero(producto.subtotal),
+                "precio"
+            )
+        );
+
+        productos.appendChild(fila);
+    }
+
+    tarjeta.appendChild(productos);
+
+    const total = crearElemento(
+        "div",
+        "",
+        "total"
+    );
+
+    total.appendChild(
+        crearElemento("span", "Total pagado")
+    );
+
+    total.appendChild(
+        crearElemento("span", dinero(compra.total))
+    );
+
+    tarjeta.appendChild(total);
+
+    const entrega = crearElemento(
+        "section",
+        "",
+        "entrega"
+    );
+
+    entrega.appendChild(
+        crearElemento(
+            "h3",
+            "🚚 Tiempo estimado de entrega"
+        )
+    );
+
+    entrega.appendChild(
+        crearElemento(
+            "strong",
+            "20 a 30 días"
+        )
+    );
+
+    entrega.appendChild(
+        crearElemento(
+            "p",
+            "La entrega puede tardar más según el " +
+            "destino, la disponibilidad y la paquetería. " +
+            "Este plazo es estimado, no garantizado."
+        )
+    );
+
+    tarjeta.appendChild(entrega);
+
+    const seguimiento = crearElemento(
+        "section",
+        "",
+        "estado"
+    );
+
+    seguimiento.appendChild(
+        crearElemento(
+            "h3",
+            "Estado de tu compra"
+        )
+    );
+
+    seguimiento.appendChild(
+        crearElemento(
+            "p",
+            "✓ Pago aprobado"
+        )
+    );
+
+    seguimiento.appendChild(
+        crearElemento(
+            "p",
+            "📦 Estado del pedido: " + compra.estado
+        )
+    );
+
+    tarjeta.appendChild(seguimiento);
+
+    lista.appendChild(tarjeta);
+}
+
+async function cargarCompras() {
+    let accesos = [];
+
+    try {
+        accesos = JSON.parse(
+            localStorage.getItem("ocean_mis_compras") || "[]"
+        );
+
+        if (!Array.isArray(accesos)) {
+            accesos = [];
+        }
+    } catch {
+        accesos = [];
+    }
+
+    if (!accesos.length) {
+        mostrarVacio();
+        return;
+    }
+
+    try {
+        const respuesta = await fetch(
+            "/api/mis-compras",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    accesos: accesos.slice(-30)
+                })
+            }
+        );
+
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(
+                datos.error ||
+                "No se pudieron cargar las compras."
+            );
+        }
+
+        lista.innerHTML = "";
+
+        if (!datos.compras?.length) {
+            mostrarVacio();
+            return;
+        }
+
+        datos.compras.forEach(mostrarCompra);
+
+    } catch (error) {
+        lista.innerHTML = "";
+
+        lista.appendChild(
+            crearElemento(
+                "p",
+                error.message,
+                "error"
+            )
+        );
+    }
+}
+
+cargarCompras();
+</script>
+
+</body>
+</html>

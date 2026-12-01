@@ -1,0 +1,1368 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalles | Ocean Scooters</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Outfit, Arial, sans-serif;
+      color: #102b47;
+      background: #eef6fa;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    .header {
+      background: #071c39;
+      color: white;
+      padding: 19px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .logo span {
+      color: #00d4db;
+    }
+
+    .header nav {
+      display: flex;
+      gap: 22px;
+    }
+
+    .header nav a {
+      color: #e4f5fc;
+      font-weight: 500;
+    }
+
+    .header nav a:hover {
+      color: #00d4db;
+    }
+
+    .contenedor {
+      width: min(1200px, 92%);
+      margin: 25px auto 45px;
+    }
+
+    .volver {
+      display: inline-block;
+      color: #087f98;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    /* DISTRIBUCIÓN PRINCIPAL */
+
+    .principal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .columna-izquierda {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
+    .tarjeta {
+      background: white;
+      border: 1px solid #dceaf0;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(8, 38, 70, .06);
+      overflow: hidden;
+    }
+
+    /* IMAGEN DEL SCOOTER */
+
+    .foto {
+      height: 460px;
+      min-height: 0;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(150deg, #e9faff, #cbeaf3);
+    }
+
+    .foto img {
+      width: 100%;
+      height: 100%;
+      max-height: 410px;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    /* INFORMACIÓN DEL PRODUCTO */
+
+    .informacion {
+      padding: 32px;
+      min-width: 0;
+    }
+
+    .categoria {
+      display: inline-block;
+      padding: 7px 14px;
+      background: #ddf8fa;
+      color: #007d89;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(28px, 3vw, 42px);
+      line-height: 1.12;
+      margin: 17px 0;
+    }
+
+    .descripcion {
+      line-height: 1.7;
+      color: #617589;
+      margin-bottom: 20px;
+    }
+
+    .precio {
+      font-size: 35px;
+      font-weight: 800;
+      color: #078b9b;
+      margin: 10px 0;
+    }
+
+    .disponibilidad {
+      font-weight: 700;
+      margin: 12px 0 24px;
+    }
+
+    .compra {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cantidad {
+      width: 85px;
+      padding: 14px;
+      border: 1px solid #b9d4e0;
+      border-radius: 12px;
+      background: white;
+    }
+
+    .boton {
+      border: 0;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .boton:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(.95);
+    }
+
+    .boton:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .agregar {
+      background: #00cad5;
+      color: #062b42;
+      flex: 1;
+    }
+
+    .comprar {
+      background: #071c39;
+      color: white;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .aviso {
+      font-size: 14px;
+      color: #617589;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    .mensaje {
+      padding: 15px;
+      background: #e5f8f9;
+      border-radius: 12px;
+      color: #087482;
+      margin-top: 15px;
+    }
+
+    /* FORMULARIO DEL COMPRADOR */
+
+    .datos-comprador {
+      margin-top: 24px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .datos-comprador h2 {
+      font-size: 21px;
+      margin: 10px 0 8px;
+    }
+
+    .datos-comprador label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .datos-comprador input,
+    .datos-comprador textarea,
+    .datos-comprador select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #b9d4e0;
+      border-radius: 12px;
+      background: white;
+      color: #102b47;
+      margin-bottom: 8px;
+    }
+
+    .datos-comprador textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .datos-comprador input:focus,
+    .datos-comprador textarea:focus,
+    .datos-comprador select:focus {
+      outline: 2px solid #00cad5;
+      outline-offset: 1px;
+    }
+
+    .fila-direccion {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .campo-direccion {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    /* ESPECIFICACIONES */
+
+    .seccion {
+      padding: 28px;
+    }
+
+    .seccion h2 {
+      margin: 0 0 18px;
+      font-size: 25px;
+    }
+
+    .especificaciones-lateral {
+      padding: 25px;
+    }
+
+    .especificaciones-lateral h2 {
+      font-size: 22px;
+    }
+
+    .tabla {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .tabla th,
+    .tabla td {
+      padding: 15px;
+      border-bottom: 1px solid #e2edf2;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .tabla th {
+      width: 35%;
+      color: #38556b;
+      font-weight: 700;
+    }
+
+    .especificaciones-lateral .tabla th,
+    .especificaciones-lateral .tabla td {
+      padding: 12px 8px;
+      font-size: 14px;
+    }
+.especificaciones-lateral .tabla th,
+.especificaciones-lateral .tabla td {
+    padding: 12px 8px;
+    font-size: 14px;
+}
+
+/* CONTENIDO DEL PAQUETE */
+
+.contenido-paquete {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f2f8fb;
+    border-radius: 12px;
+}
+
+.contenido-paquete h3 {
+    color: #07547b;
+    font-size: 19px;
+    margin: 0 0 15px;
+}
+
+.contenido-paquete ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.contenido-paquete li {
+    padding: 7px 0;
+    color: #38556b;
+    line-height: 1.5;
+}
+
+.vacio {
+    padding: 16px;
+    background: #f2f8fb;
+    border-radius: 12px;
+    color: #647b8c;
+}
+    .vacio {
+      padding: 16px;
+      background: #f2f8fb;
+      border-radius: 12px;
+      color: #647b8c;
+    }
+
+    /* PRODUCTOS RELACIONADOS EN COLUMNA IZQUIERDA */
+
+    .relacionados-lateral {
+      padding: 22px;
+    }
+
+    .relacionados-lateral h2 {
+      font-size: 21px;
+      margin-bottom: 18px;
+    }
+
+    .relacionados {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mini {
+      border: 1px solid #e0ecf2;
+      border-radius: 15px;
+      padding: 12px;
+      color: #102b47;
+      transition: .2s;
+      min-width: 0;
+    }
+
+    .mini:hover {
+      border-color: #00cad5;
+      transform: translateY(-3px);
+    }
+
+    .mini img {
+      width: 100%;
+      height: 110px;
+      object-fit: contain;
+      background: #eef9fc;
+      border-radius: 10px;
+    }
+
+    .mini h3 {
+      font-size: 13px;
+      margin: 10px 0 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .mini p {
+      color: #008b9a;
+      font-weight: 800;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    footer {
+      background: #071c39;
+      color: #c8e3ed;
+      text-align: center;
+      padding: 25px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* DISEÑO RESPONSIVO */
+
+    @media (max-width: 850px) {
+      .principal {
+        grid-template-columns: 1fr;
+      }
+
+      .foto {
+        height: 340px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .informacion {
+        padding: 22px;
+      }
+
+      .seccion,
+      .especificaciones-lateral,
+      .relacionados-lateral {
+        padding: 20px;
+      }
+
+      .precio {
+        font-size: 29px;
+      }
+
+      .header {
+        justify-content: center;
+      }
+
+      .fila-direccion {
+        grid-template-columns: 1fr;
+      }
+
+      .foto {
+        height: 290px;
+      }
+
+      .relacionados {
+        gap: 10px;
+      }
+
+      .mini {
+        padding: 8px;
+      }
+
+      .mini img {
+        height: 90px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="/" class="logo">
+      OCEAN <span>SCOOTERS</span>
+    </a>
+
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/#catalogo">Catálogo</a>
+      <a href="/#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+
+    <a class="volver" href="/#catalogo">
+      ← Volver al catálogo
+    </a>
+
+    <p id="mensajeProducto">Cargando producto...</p>
+
+    <div id="contenidoProducto" hidden>
+
+      <section class="principal">
+
+        <!-- COLUMNA IZQUIERDA -->
+
+        <div class="columna-izquierda">
+
+          <!-- IMAGEN DEL SCOOTER -->
+
+          <div class="tarjeta">
+            <div class="foto">
+              <img
+                id="imagenProducto"
+                alt="Scooter submarino"
+              >
+            </div>
+          </div>
+
+          <!-- ESPECIFICACIONES -->
+
+          <section class="tarjeta seccion especificaciones-lateral">
+
+            <h2>Especificaciones del producto</h2>
+
+            <div id="tablaContenedor">
+              <table class="tabla">
+                <tbody id="tablaEspecificaciones"></tbody>
+              </table>
+            </div>
+<!-- CONTENIDO DEL PAQUETE -->
+
+<div class="contenido-paquete">
+    <h3>📦 ¿Qué incluye tu scooter submarino?</h3>
+
+    <ul>
+        <li>scooter submarino</li>
+        <li>mochila de transporte</li>
+        <li>batería de litio</li>
+        <li>adaptador de carga</li>
+        <li>correa de seguridad antipérdida</li>
+        <li>manual de instrucciones</li>
+    </ul>
+</div>
+            <p
+              id="sinEspecificaciones"
+              class="vacio"
+              hidden
+            >
+              Todavía no se han registrado especificaciones
+              técnicas verificadas para este modelo.
+            </p>
+
+          </section>
+
+          <!-- PRODUCTOS RELACIONADOS -->
+
+          <section class="tarjeta seccion relacionados-lateral">
+
+            <h2>También te pueden interesar</h2>
+
+            <div
+              id="productosRelacionados"
+              class="relacionados"
+            ></div>
+
+          </section>
+
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+
+        <div class="tarjeta informacion">
+
+          <span
+            class="categoria"
+            id="categoriaProducto"
+          ></span>
+
+          <h1 id="nombreProducto"></h1>
+
+          <p
+            class="descripcion"
+            id="descripcionProducto"
+          ></p>
+
+          <p
+            class="precio"
+            id="precioProducto"
+          ></p>
+
+          <p
+            class="disponibilidad"
+            id="estadoProducto"
+          ></p>
+
+          <div class="compra">
+
+            <input
+              class="cantidad"
+              id="cantidadProducto"
+              type="number"
+              min="1"
+              value="1"
+              aria-label="Cantidad"
+            >
+
+            <button
+              class="boton agregar"
+              id="agregarCarrito"
+              type="button"
+            >
+              🛒 Agregar al carrito
+            </button>
+
+          </div>
+
+          <!-- DATOS DEL COMPRADOR -->
+
+          <div
+            class="datos-comprador"
+            id="datosComprador"
+          >
+
+            <h2>Datos del comprador</h2>
+
+            <label for="clienteNombre">
+              Nombre completo *
+            </label>
+
+            <input
+              id="clienteNombre"
+              type="text"
+              maxlength="120"
+              autocomplete="name"
+              placeholder="Nombre y apellidos"
+              required
+            >
+
+            <label for="clienteCorreo">
+              Correo electrónico *
+            </label>
+
+            <input
+              id="clienteCorreo"
+              type="email"
+              maxlength="254"
+              autocomplete="email"
+              placeholder="correo@ejemplo.com"
+              required
+            >
+
+            <label for="clienteTelefono">
+              Teléfono *
+            </label>
+
+            <input
+              id="clienteTelefono"
+              type="tel"
+              maxlength="20"
+              autocomplete="tel"
+              placeholder="9991234567"
+              required
+            >
+
+            <h2>Dirección de envío</h2>
+
+            <label for="clienteEstado">
+              Estado *
+            </label>
+
+            <select id="clienteEstado" required>
+              <option value="">Selecciona tu estado</option>
+              <option>Aguascalientes</option>
+              <option>Baja California</option>
+              <option>Baja California Sur</option>
+              <option>Campeche</option>
+              <option>Chiapas</option>
+              <option>Chihuahua</option>
+              <option>Ciudad de México</option>
+              <option>Coahuila</option>
+              <option>Colima</option>
+              <option>Durango</option>
+              <option>Estado de México</option>
+              <option>Guanajuato</option>
+              <option>Guerrero</option>
+              <option>Hidalgo</option>
+              <option>Jalisco</option>
+              <option>Michoacán</option>
+              <option>Morelos</option>
+              <option>Nayarit</option>
+              <option>Nuevo León</option>
+              <option>Oaxaca</option>
+              <option>Puebla</option>
+              <option>Querétaro</option>
+              <option>Quintana Roo</option>
+              <option>San Luis Potosí</option>
+              <option>Sinaloa</option>
+              <option>Sonora</option>
+              <option>Tabasco</option>
+              <option>Tamaulipas</option>
+              <option>Tlaxcala</option>
+              <option>Veracruz</option>
+              <option>Yucatán</option>
+              <option>Zacatecas</option>
+            </select>
+
+            <div class="fila-direccion">
+
+              <div class="campo-direccion">
+                <label for="clienteCiudad">
+                  Municipio o ciudad *
+                </label>
+
+                <input
+                  id="clienteCiudad"
+                  type="text"
+                  maxlength="100"
+                  placeholder="Ejemplo: Mérida"
+                  required
+                >
+              </div>
+
+              <div class="campo-direccion">
+                <label for="clienteCP">
+                  Código postal *
+                </label>
+
+                <input
+                  id="clienteCP"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="5"
+                  pattern="[0-9]{5}"
+                  autocomplete="postal-code"
+                  placeholder="Ejemplo: 97000"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <label for="clienteColonia">
+              Colonia *
+            </label>
+
+            <input
+              id="clienteColonia"
+              type="text"
+              maxlength="100"
+              placeholder="Nombre de la colonia"
+              required
+            >
+
+            <label for="clienteCalle">
+              Calle *
+            </label>
+
+            <input
+              id="clienteCalle"
+              type="text"
+              maxlength="150"
+              placeholder="Nombre o número de la calle"
+              required
+            >
+
+            <div class="fila-direccion">
+
+              <div class="campo-direccion">
+                <label for="clienteNumero">
+                  Número exterior *
+                </label>
+
+                <input
+                  id="clienteNumero"
+                  type="text"
+                  maxlength="20"
+                  placeholder="Ejemplo: 125"
+                  required
+                >
+              </div>
+
+              <div class="campo-direccion">
+                <label for="clienteInterior">
+                  Número interior
+                </label>
+
+                <input
+                  id="clienteInterior"
+                  type="text"
+                  maxlength="20"
+                  placeholder="Opcional"
+                >
+              </div>
+
+            </div>
+
+            <label for="clienteReferencias">
+              Referencias del domicilio (opcional)
+            </label>
+
+            <textarea
+              id="clienteReferencias"
+              maxlength="300"
+              placeholder="Ejemplo: Casa azul, cerca del parque"
+            ></textarea>
+
+            <p class="aviso">
+              * Campos obligatorios. Revisa que los datos
+              de envío sean correctos antes de continuar.
+            </p>
+
+          </div>
+
+          <!-- COMPRAR AHORA -->
+
+          <button
+            class="boton comprar"
+            id="comprarAhora"
+            type="button"
+          >
+            Comprar ahora
+          </button>
+
+          <p
+            id="mensajeCompra"
+            class="mensaje"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+
+          <p class="aviso">
+            Pago de prueba mediante Mercado Pago.
+            El precio y la disponibilidad se verifican
+            desde nuestro servidor.
+          </p>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 Ocean Scooters · Explora nuevas aventuras
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+
+      const $ = id => document.getElementById(id);
+
+      const formato = valor => new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN"
+      }).format(Number(valor));
+
+      let productoActual = null;
+      let productos = [];
+
+      // ==========================================
+      // MENSAJES
+      // ==========================================
+
+      function mensaje(texto) {
+        $("mensajeCompra").textContent = texto;
+        $("mensajeCompra").hidden = false;
+      }
+
+      // ==========================================
+      // CANTIDAD
+      // ==========================================
+
+      function cantidadElegida() {
+        const cantidad = Number($("cantidadProducto").value);
+
+        if (!Number.isInteger(cantidad) || cantidad < 1) {
+          throw new Error("Selecciona una cantidad válida.");
+        }
+
+        if (cantidad > Number(productoActual.stock)) {
+          throw new Error("No hay suficientes unidades disponibles.");
+        }
+
+        return cantidad;
+      }
+
+      // ==========================================
+      // CARRITO
+      // ==========================================
+
+      function agregarAlCarrito() {
+        try {
+          const cantidad = cantidadElegida();
+          const clave = "ocean_scooters_carrito";
+
+          let carrito = [];
+
+          try {
+            const guardado = JSON.parse(localStorage.getItem(clave));
+            if (Array.isArray(guardado)) carrito = guardado;
+          } catch (_) {}
+
+          const existente = carrito.find(
+            item => String(item.id) === String(productoActual.id)
+          );
+
+          const total = cantidad + (
+            existente ? Number(existente.cantidad) : 0
+          );
+
+          if (total > Number(productoActual.stock)) {
+            throw new Error("La cantidad supera el stock disponible.");
+          }
+
+          if (existente) {
+            existente.cantidad = total;
+          } else {
+            carrito.push({
+              id: productoActual.id,
+              cantidad
+            });
+          }
+
+          localStorage.setItem(clave, JSON.stringify(carrito));
+
+          mensaje("✓ Producto agregado al carrito. Puedes seguir explorando.");
+
+        } catch (error) {
+          mensaje(error.message);
+        }
+      }
+
+      // ==========================================
+      // DATOS DEL COMPRADOR
+      // ==========================================
+
+      function obtenerDatosComprador() {
+
+        const valor = id => $(id).value.trim();
+
+        const nombre = valor("clienteNombre");
+        const correo = valor("clienteCorreo");
+        const telefono = valor("clienteTelefono");
+
+        const estado = valor("clienteEstado");
+        const ciudad = valor("clienteCiudad");
+        const codigoPostal = valor("clienteCP");
+        const colonia = valor("clienteColonia");
+        const calle = valor("clienteCalle");
+        const numero = valor("clienteNumero");
+        const interior = valor("clienteInterior");
+        const referencias = valor("clienteReferencias");
+
+        if (
+          !nombre ||
+          !correo ||
+          !telefono ||
+          !estado ||
+          !ciudad ||
+          !codigoPostal ||
+          !colonia ||
+          !calle ||
+          !numero
+        ) {
+          throw new Error(
+            "Completa todos los campos obligatorios del comprador y envío."
+          );
+        }
+
+        if (!$("clienteCorreo").checkValidity()) {
+          throw new Error("Introduce un correo electrónico válido.");
+        }
+
+        if (!/^[0-9]{5}$/.test(codigoPostal)) {
+          throw new Error("El código postal debe tener exactamente 5 números.");
+        }
+
+        const campos = [
+          "clienteNombre",
+          "clienteCorreo",
+          "clienteTelefono",
+          "clienteCiudad",
+          "clienteColonia",
+          "clienteCalle",
+          "clienteNumero",
+          "clienteInterior",
+          "clienteReferencias"
+        ];
+
+        for (const id of campos) {
+          if (!$(id).checkValidity()) {
+            throw new Error("Revisa el campo: " + id);
+          }
+        }
+
+        const direccion = [
+          `Calle: ${calle}`,
+          `Número exterior: ${numero}`,
+          interior ? `Número interior: ${interior}` : "",
+          `Colonia: ${colonia}`,
+          `Municipio/Ciudad: ${ciudad}`,
+          `Estado: ${estado}`,
+          `Código postal: ${codigoPostal}`,
+          referencias ? `Referencias: ${referencias}` : ""
+        ].filter(Boolean).join(", ");
+
+        if (direccion.length > 2000) {
+          throw new Error("La dirección de envío es demasiado larga.");
+        }
+
+        return {
+          nombre,
+          correo,
+          telefono,
+          direccion
+        };
+      }
+
+      // ==========================================
+      // MERCADO PAGO
+      // ==========================================
+
+      async function comprarAhora() {
+
+        const boton = $("comprarAhora");
+
+        try {
+          const cantidad = cantidadElegida();
+          const cliente = obtenerDatosComprador();
+
+          boton.disabled = true;
+          boton.textContent = "Preparando pedido...";
+
+          const clave = "ocean_pago_pendiente";
+
+          let pendiente = null;
+
+          try {
+            pendiente = JSON.parse(sessionStorage.getItem(clave));
+          } catch (_) {}
+
+          const coincide =
+            pendiente &&
+            pendiente.productoId === String(productoActual.id) &&
+            pendiente.cantidad === cantidad &&
+            pendiente.nombre === cliente.nombre &&
+            pendiente.correo === cliente.correo &&
+            pendiente.telefono === cliente.telefono &&
+            pendiente.direccion === cliente.direccion &&
+            Number.isFinite(pendiente.creadoEn) &&
+            Date.now() - pendiente.creadoEn >= 0 &&
+            Date.now() - pendiente.creadoEn < 25 * 60 * 1000;
+
+          let pedidoId = coincide ? pendiente.pedidoId : null;
+
+          // REGISTRAR PEDIDO
+
+          if (!pedidoId) {
+
+            const respuestaPedido = await fetch("/api/pedidos", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                cliente,
+                items: [{
+                  id: productoActual.id,
+                  cantidad
+                }]
+              })
+            });
+
+            const pedido = await respuestaPedido.json();
+
+            if (!respuestaPedido.ok) {
+              throw new Error(
+                pedido.error || "No se pudo registrar el pedido."
+              );
+            }
+
+            pedidoId = pedido.pedidoId || pedido.id;
+
+            if (!pedidoId) {
+              throw new Error(
+                "El servidor no devolvió el identificador del pedido."
+              );
+            }
+
+            sessionStorage.setItem(
+              clave,
+              JSON.stringify({
+                pedidoId,
+                productoId: String(productoActual.id),
+                cantidad,
+                nombre: cliente.nombre,
+                correo: cliente.correo,
+                telefono: cliente.telefono,
+                direccion: cliente.direccion,
+                creadoEn: Date.now()
+              })
+            );
+          }
+
+          // CREAR ENLACE DE PAGO
+
+          boton.textContent = "Conectando con Mercado Pago...";
+
+          const respuestaPago = await fetch("/api/crear-pago", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ pedidoId })
+          });
+
+          const datosPago = await respuestaPago.json();
+
+          if (!respuestaPago.ok) {
+
+            if (
+              respuestaPago.status === 404 ||
+              respuestaPago.status === 409
+            ) {
+              sessionStorage.removeItem(clave);
+            }
+
+            throw new Error(
+              datosPago.error || "No se pudo iniciar el pago."
+            );
+          }
+
+          // VALIDAR ENLACE
+
+          if (!datosPago.url) {
+            throw new Error(
+              "Mercado Pago no devolvió un enlace de pago."
+            );
+          }
+
+          let destino;
+
+          try {
+            destino = new URL(datosPago.url);
+          } catch (_) {
+            throw new Error("El enlace de Mercado Pago no es válido.");
+          }
+
+          const dominioValido =
+            /(^|\.)mercadopago\.com(\.mx)?$/i.test(destino.hostname);
+
+          if (
+            destino.protocol !== "https:" ||
+            !dominioValido
+          ) {
+            throw new Error(
+              "El servidor no devolvió un enlace válido de Mercado Pago."
+            );
+          }
+
+          window.location.assign(destino.href);
+
+        } catch (error) {
+
+          mensaje(
+            error.message || "Ocurrió un error al iniciar la compra."
+          );
+
+          boton.disabled = false;
+          boton.textContent = "Comprar ahora";
+        }
+      }
+
+      // ==========================================
+      // ESPECIFICACIONES
+      // ==========================================
+
+      function mostrarEspecificaciones(producto) {
+
+        const tabla = $("tablaEspecificaciones");
+        tabla.replaceChildren();
+
+        let especificaciones = producto.especificaciones || {};
+
+        if (typeof especificaciones === "string") {
+          try {
+            especificaciones = JSON.parse(especificaciones);
+          } catch (_) {
+            especificaciones = {};
+          }
+        }
+
+        const datos =
+          especificaciones &&
+          typeof especificaciones === "object" &&
+          !Array.isArray(especificaciones)
+            ? Object.entries(especificaciones)
+            : [];
+
+        if (!datos.length) {
+          $("tablaContenedor").hidden = true;
+          $("sinEspecificaciones").hidden = false;
+          return;
+        }
+
+        $("tablaContenedor").hidden = false;
+        $("sinEspecificaciones").hidden = true;
+
+        datos.forEach(([nombre, valor]) => {
+
+          const fila = document.createElement("tr");
+          const th = document.createElement("th");
+          const td = document.createElement("td");
+
+          th.textContent = nombre;
+          td.textContent = String(valor);
+
+          fila.append(th, td);
+          tabla.appendChild(fila);
+        });
+      }
+
+      // ==========================================
+      // PRODUCTOS RELACIONADOS
+      // ==========================================
+
+      function mostrarRelacionados() {
+
+        const contenedor = $("productosRelacionados");
+        contenedor.replaceChildren();
+
+        const relacionados = productos
+          .filter(p => String(p.id) !== String(productoActual.id))
+          .sort((a, b) => {
+            const aIgual = a.categoria === productoActual.categoria ? 0 : 1;
+            const bIgual = b.categoria === productoActual.categoria ? 0 : 1;
+            return aIgual - bIgual;
+          })
+          .slice(0, 4);
+
+        relacionados.forEach(p => {
+
+          const enlace = document.createElement("a");
+          enlace.className = "mini";
+          enlace.href = "/producto.html?id=" + encodeURIComponent(p.id);
+
+          const img = document.createElement("img");
+          img.src = p.imagen || "";
+          img.alt = p.nombre;
+          img.loading = "lazy";
+
+          const nombre = document.createElement("h3");
+          nombre.textContent = p.nombre;
+
+          const precio = document.createElement("p");
+          precio.textContent = formato(p.precio);
+
+          enlace.append(img, nombre, precio);
+          contenedor.appendChild(enlace);
+        });
+      }
+
+      // ==========================================
+      // CARGAR PRODUCTO
+      // ==========================================
+
+      try {
+
+        const id = new URLSearchParams(location.search).get("id");
+
+        if (!id) {
+          throw new Error("No se indicó el producto.");
+        }
+
+        const respuesta = await fetch("/api/productos", {
+          cache: "no-store"
+        });
+
+        if (!respuesta.ok) {
+          throw new Error("No se pudo cargar el catálogo.");
+        }
+
+        productos = await respuesta.json();
+
+        if (!Array.isArray(productos)) {
+          throw new Error("La respuesta del catálogo no es válida.");
+        }
+
+        productoActual = productos.find(
+          p => String(p.id) === String(id)
+        );
+
+        if (!productoActual) {
+          throw new Error("No se encontró el producto.");
+        }
+
+        $("imagenProducto").src = productoActual.imagen || "";
+        $("imagenProducto").alt = productoActual.nombre;
+
+        $("nombreProducto").textContent = productoActual.nombre;
+
+        $("categoriaProducto").textContent =
+          productoActual.categoria || "Scooter";
+
+        $("descripcionProducto").textContent =
+          productoActual.descripcion || "Sin descripción registrada.";
+
+        $("precioProducto").textContent = formato(productoActual.precio);
+
+        const disponible =
+          productoActual.disponible === true &&
+          Number(productoActual.stock) > 0;
+
+        $("estadoProducto").textContent = disponible
+          ? "✓ Disponible · " + productoActual.stock + " en existencia"
+          : "Agotado";
+
+        $("estadoProducto").style.color = disponible
+          ? "#13835d"
+          : "#bd4242";
+
+        $("cantidadProducto").max =
+          Math.max(1, Number(productoActual.stock));
+
+        $("cantidadProducto").disabled = !disponible;
+        $("agregarCarrito").disabled = !disponible;
+        $("comprarAhora").disabled = !disponible;
+
+        mostrarEspecificaciones(productoActual);
+        mostrarRelacionados();
+
+        $("agregarCarrito").addEventListener(
+          "click",
+          agregarAlCarrito
+        );
+
+        $("comprarAhora").addEventListener(
+          "click",
+          comprarAhora
+        );
+
+        $("mensajeProducto").hidden = true;
+        $("contenidoProducto").hidden = false;
+
+      } catch (error) {
+
+        console.error(error);
+        $("mensajeProducto").textContent = "Error: " + error.message;
+
+      }
+
+    });
+  </script>
+
+</body>
+</html>

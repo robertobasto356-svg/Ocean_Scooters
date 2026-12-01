@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Panel de Administración | Ocean Scooters
+    </title>
+
+    <style>
+        /* =====================================
+           OCEAN SCOOTERS
+           PANEL DE ADMINISTRACIÓN
+        ===================================== */
+
+        :root {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #14354c;
+            background: #edf6fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: 0;
+            border-radius: 9px;
+            padding: 10px 15px;
+            font-weight: 650;
+            background: #087bb5;
+            color: white;
+        }
+
+        button:hover {
+            filter: brightness(0.93);
+        }
+
+        button:disabled {
+            opacity: 0.55;
+            cursor: wait;
+        }
+
+        .outline {
+            background: #e5f3fb;
+            color: #08689b;
+        }
+
+        .danger {
+            background: #fff0ef;
+            color: #b12626;
+        }
+
+        /* =====================================
+           ESTRUCTURA GENERAL
+        ===================================== */
+
+        .shell {
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        /* =====================================
+           MENÚ LATERAL
+        ===================================== */
+
+        aside {
+            background: #053b60;
+            color: white;
+            padding: 24px 18px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        aside h2 {
+            font-size: 21px;
+            margin: 10px 0 26px;
+        }
+
+        aside button {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            padding: 13px;
+            color: #d9eef9;
+        }
+
+        aside button.active,
+        aside button:hover {
+            background: #17638b;
+            color: white;
+        }
+
+        .spacer {
+            flex: 1;
+        }
+
+        /* =====================================
+           CONTENIDO PRINCIPAL
+        ===================================== */
+
+        main {
+            padding: 28px;
+            max-width: 1480px;
+            width: 100%;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 0;
+        }
+
+        h3 {
+            margin: 0 0 14px;
+        }
+
+        p {
+            line-height: 1.5;
+        }
+
+        .muted {
+            color: #637f90;
+        }
+
+        /* =====================================
+           TARJETAS DE ESTADÍSTICAS
+        ===================================== */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .stat,
+        .panel {
+            background: white;
+            border: 1px solid #d9e9f1;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 18px #06354c09;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 28px;
+            margin-top: 9px;
+        }
+
+        /* =====================================
+           BARRAS DE HERRAMIENTAS
+        ===================================== */
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .toolbar input {
+            max-width: 350px;
+            flex: 1;
+        }
+
+        /* =====================================
+           TABLAS
+        ===================================== */
+
+        .tablewrap {
+            overflow: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 760px;
+        }
+
+        th,
+        td {
+            padding: 13px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e7eff3;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        th {
+            color: #56768a;
+            background: #f7fbfd;
+        }
+
+        td img {
+            width: 58px;
+            height: 55px;
+            object-fit: contain;
+            border-radius: 9px;
+            background: #e9f5fa;
+        }
+
+        .prod {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 210px;
+        }
+
+        /* =====================================
+           ETIQUETAS
+        ===================================== */
+
+        .pill {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 99px;
+            font-size: 12px;
+            background: #e7f7ed;
+            color: #17653d;
+        }
+
+        .pill.off {
+            background: #f2f3f5;
+            color: #6b7280;
+        }
+
+        .pill.warn {
+            background: #fff3da;
+            color: #925800;
+        }
+
+        /* =====================================
+           BOTONES DE ACCIONES
+        ===================================== */
+
+        .actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .actions button {
+            padding: 8px 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #mensaje {
+            min-height: 25px;
+            font-weight: 600;
+            color: #08689b;
+        }
+
+        /* =====================================
+           PEDIDOS
+        ===================================== */
+
+        .order {
+            border: 1px solid #e0ebf2;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .order select {
+            max-width: 210px;
+        }
+
+        .order-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        /* =====================================
+           VENTANA PARA PRODUCTOS
+        ===================================== */
+
+        dialog {
+            border: 0;
+            border-radius: 17px;
+            padding: 0;
+            max-width: 620px;
+            width: calc(100% - 24px);
+            box-shadow: 0 20px 80px #0a345955;
+        }
+
+        dialog::backdrop {
+            background: #072f4b99;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f0f8fd;
+            padding: 18px 22px;
+        }
+
+        .modal-body {
+            padding: 22px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        label {
+            display: grid;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        input,
+        textarea,
+        select {
+            padding: 11px;
+            border: 1px solid #b9d2e1;
+            border-radius: 9px;
+            min-width: 0;
+            width: 100%;
+            background: white;
+            color: #16394d;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .modal-foot {
+            padding: 0 22px 22px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .close {
+            background: transparent;
+            color: #345e76;
+            font-size: 22px;
+            padding: 2px 8px;
+        }
+
+        #formError {
+            color: #b42318;
+            grid-column: 1 / -1;
+            min-height: 18px;
+        }
+
+        /* =====================================
+           DISEÑO RESPONSIVO
+        ===================================== */
+
+        @media (max-width: 800px) {
+
+            .shell {
+                display: block;
+            }
+
+            aside {
+                padding: 12px;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            aside h2 {
+                margin: 0;
+                flex-basis: 100%;
+            }
+
+            aside button {
+                width: auto;
+            }
+
+            .spacer {
+                display: none;
+            }
+
+            main {
+                padding: 16px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="shell">
+
+        <!-- =====================================
+             MENÚ LATERAL
+        ====================================== -->
+
+        <aside>
+
+            <h2>🌊 Ocean Scooters</h2>
+
+            <button
+                class="active"
+                data-view="productos">
+                📦 Productos
+            </button>
+
+            <button data-view="pedidos">
+                🧾 Pedidos
+            </button>
+
+            <button data-view="resumen">
+                📊 Estadísticas
+            </button>
+
+            <button data-view="clientes">
+                👥 Clientes
+            </button>
+
+            <button data-view="movimientos">
+                🕘 Movimientos
+            </button>
+
+            <div class="spacer"></div>
+
+            <button id="logout">
+                ↪ Cerrar sesión
+            </button>
+
+        </aside>
+
+        <!-- =====================================
+             CONTENIDO PRINCIPAL
+        ====================================== -->
+
+        <main>
+
+            <header>
+
+                <div>
+                    <h1>Panel de administración</h1>
+
+                    <p class="muted">
+                        Control de catálogo, precios,
+                        existencias y pedidos.
+                    </p>
+                </div>
+
+                <a
+                    href="/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Ver tienda pública ↗
+                </a>
+
+            </header>
+
+            <div
+                id="mensaje"
+                role="status">
+            </div>
+
+            <!-- =====================================
+                 ESTADÍSTICAS GENERALES
+            ====================================== -->
+
+            <div class="stats">
+
+                <div class="stat">
+                    Productos registrados
+
+                    <strong id="statProductos">
+                        —
+                    </strong>
+                </div>
+
+                <div class="stat">
+                    Productos activos
+
+                    <strong id="statActivos">
+                        —
+                    </strong>
+                </div>
+
+                <div class="stat">
+                    Pedidos registrados
+
+                    <strong id="statPedidos">
+                        —
+                    </strong>
+                </div>
+
+                <div class="stat">
+                    Stock bajo (≤ 5)
+
+                    <strong id="statStockBajo">
+                        —
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- =====================================
+                 APARTADO DE PRODUCTOS
+            ====================================== -->
+
+            <section
+                id="view-productos"
+                class="panel">
+
+                <div class="toolbar">
+
+                    <div>
+                        <h3>Catálogo de la tienda</h3>
+
+                        <span class="muted">
+                            Los cambios se reflejan
+                            en la página de compras.
+                        </span>
+                    </div>
+
+                    <button id="nuevo">
+                        + Agregar producto
+                    </button>
+
+                </div>
+
+                <div class="toolbar">
+
+                    <input
+                        id="buscar"
+                        type="search"
+                        placeholder="Buscar por nombre, ID o categoría..."
+                        aria-label="Buscar productos">
+
+                    <button
+                        id="recargar"
+                        class="outline">
+                        Actualizar datos
+                    </button>
+
+                </div>
+
+                <div class="tablewrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Categoría</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productos">
+
+                            <tr>
+                                <td colspan="6">
+                                    Cargando productos...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 APARTADO DE PEDIDOS
+            ====================================== -->
+
+            <section
+                id="view-pedidos"
+                class="panel hidden">
+
+                <div class="toolbar">
+
+                    <h3>Pedidos de clientes</h3>
+
+                    <button
+                        id="recargarPedidos"
+                        class="outline">
+                        Actualizar pedidos
+                    </button>
+
+                </div>
+
+                <div id="pedidos">
+                    Cargando pedidos...
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 APARTADO DE ESTADÍSTICAS
+            ====================================== -->
+
+            <section
+                id="view-resumen"
+                class="panel hidden">
+
+                <div class="toolbar">
+
+                    <h3>Resumen de ventas</h3>
+
+                    <button
+                        id="recargarResumen"
+                        class="outline">
+                        Actualizar
+                    </button>
+
+                </div>
+
+                <div id="resumenDatos"></div>
+
+                <h3>
+                    Productos más vendidos
+                    (pagos aprobados)
+                </h3>
+
+                <div id="masVendidos"></div>
+
+            </section>
+
+            <!-- =====================================
+                 APARTADO DE CLIENTES
+            ====================================== -->
+
+            <section
+                id="view-clientes"
+                class="panel hidden">
+
+                <div class="toolbar">
+
+                    <h3>Clientes registrados</h3>
+
+                    <button
+                        id="recargarClientes"
+                        class="outline">
+                        Actualizar
+                    </button>
+
+                </div>
+
+                <input
+                    type="search"
+                    id="buscarClientes"
+                    placeholder="Buscar cliente o correo"
+                    aria-label="Buscar clientes">
+
+                <div class="tablewrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Correo</th>
+                                <th>Teléfono</th>
+                                <th>Pedidos</th>
+                                <th>Compras aprobadas</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaClientes"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 HISTORIAL DE INVENTARIO
+            ====================================== -->
+
+            <section
+                id="view-movimientos"
+                class="panel hidden">
+
+                <div class="toolbar">
+
+                    <h3>
+                        Historial de movimientos
+                        de productos
+                    </h3>
+
+                    <button
+                        id="recargarMovimientos"
+                        class="outline">
+                        Actualizar
+                    </button>
+
+                </div>
+
+                <div class="tablewrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Producto</th>
+                                <th>Acción</th>
+                                <th>Stock anterior</th>
+                                <th>Stock nuevo</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaMovimientos"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- =====================================
+         VENTANA AGREGAR / EDITAR PRODUCTO
+    ====================================== -->
+
+    <dialog id="editor">
+
+        <form id="productoForm">
+
+            <div class="modal-head">
+
+                <h3 id="tituloEditor">
+                    Agregar producto
+                </h3>
+
+                <button
+                    type="button"
+                    class="close"
+                    id="cerrar"
+                    aria-label="Cerrar">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <label>
+                    ID del producto
+
+                    <input
+                        id="pId"
+                        maxlength="100"
+                        required
+                        placeholder="scooter-001">
+                </label>
+
+                <label>
+                    Nombre
+
+                    <input
+                        id="pNombre"
+                        maxlength="200"
+                        required>
+                </label>
+
+                <label>
+                    Precio (MXN)
+
+                    <input
+                        id="pPrecio"
+                        type="number"
+                        min="0.01"
+                        max="10000000"
+                        step="0.01"
+                        required>
+                </label>
+
+                <label>
+                    Existencias
+
+                    <input
+                        id="pStock"
+                        type="number"
+                        min="0"
+                        max="100000"
+                        step="1"
+                        required>
+                </label>
+
+                <label>
+                    Categoría
+
+                    <input
+                        id="pCategoria"
+                        maxlength="100"
+                        placeholder="Scooters submarinos">
+                </label>
+
+                <label>
+                    Visible en la tienda
+
+                    <select id="pActivo">
+
+                        <option value="true">
+                            Sí, activo
+                        </option>
+
+                        <option value="false">
+                            No, oculto
+                        </option>
+
+                    </select>
+                </label>
+
+                <label class="full">
+                    Imagen del producto
+
+                    <input
+                        id="pImagen"
+                        maxlength="2048"
+                        placeholder="/imagenes/scooter.jpg">
+                </label>
+
+                <label class="full">
+                    Descripción
+
+                    <textarea
+                        id="pDescripcion"
+                        maxlength="5000">
+                    </textarea>
+                </label>
+
+                <p
+                    id="formError"
+                    role="alert">
+                </p>
+
+            </div>
+
+            <div class="modal-foot">
+
+                <button
+                    type="button"
+                    class="outline"
+                    id="cancelar">
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    id="guardar">
+                    Guardar producto
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- =====================================
+         JAVASCRIPT DEL ADMINISTRADOR
+    ====================================== -->
+
+    <script src="/admin.js"></script>
+
+</body>
+</html>
