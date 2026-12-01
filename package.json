@@ -1,0 +1,22 @@
+{
+  "name": "ocean-scooters",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.1",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "mercadopago": "^2.13.0",
+    "nodemailer": "^10.1.1",
+    "pg": "^8.23.1"
+  }
+}

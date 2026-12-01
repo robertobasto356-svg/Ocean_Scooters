@@ -1,0 +1,13 @@
+
+[
+  {"id":1,"nombre":"Ocean Mini Explorer","categoria":"Compacto","descripcion":"Scooter compacto de demostración.","precio":8500,"stock":8,"imagen":"/img/scooter-1.jpg"},
+  {"id":2,"nombre":"Ocean Aqua Go","categoria":"Compacto","descripcion":"Modelo ligero de demostración.","precio":10900,"stock":7,"imagen":"/img/scooter-2.jpg"},
+  {"id":3,"nombre":"Ocean Blue Rider","categoria":"Recreativo","descripcion":"Scooter recreativo de demostración.","precio":13500,"stock":6,"imagen":"/img/scooter-3.jpg"},
+  {"id":4,"nombre":"Ocean Sea Adventure","categoria":"Recreativo","descripcion":"Modelo recreativo de demostración.","precio":15900,"stock":5,"imagen":"/img/scooter-4.jpg"},
+  {"id":5,"nombre":"Ocean Twin Prop","categoria":"Recreativo","descripcion":"Scooter de demostración con doble propulsor.","precio":18800,"stock":4,"imagen":"/img/scooter-5.jpg"},
+  {"id":6,"nombre":"Ocean Deep Explorer","categoria":"Profesional","descripcion":"Modelo avanzado de demostración.","precio":24500,"stock":5,"imagen":"/img/scooter-6.jpg"},
+  {"id":7,"nombre":"Ocean Pro Drive","categoria":"Profesional","descripcion":"Scooter profesional de demostración.","precio":29900,"stock":3,"imagen":"/img/scooter-7.jpg"},
+  {"id":8,"nombre":"Ocean Coral Motion","categoria":"Recreativo","descripcion":"Scooter recreativo de demostración.","precio":17900,"stock":6,"imagen":"/img/scooter-8.jpg"},
+  {"id":9,"nombre":"Ocean Turbo Sea","categoria":"Profesional","descripcion":"Scooter avanzado de demostración.","precio":36500,"stock":3,"imagen":"/img/scooter-9.jpg"},
+  {"id":10,"nombre":"Ocean Ultimate X","categoria":"Profesional","descripcion":"Modelo superior de demostración.","precio":48500,"stock":2,"imagen":"/img/scooter-10.jpg"}
+]
